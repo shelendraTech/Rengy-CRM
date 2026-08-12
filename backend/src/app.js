@@ -13,10 +13,24 @@ import {
 
 console.log("frontend url", process.env.CLIENT_URL);
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://rengy-crm-4fyo.vercel.app",
+];
+
+
 const app = express();
+// app.use(
+//   cors({
+//     origin: ["http://localhost:5173", "https://rengy-crm-4fyo.vercel.app"],
+    
+//   })
+// );
+
+
 app.use(
   cors({
-    origin: ["http://localhost:5173", "https://rengy-crm-4fyo.vercel.app/"],
+    origin: allowedOrigins,
     credentials: true,
   })
 );
