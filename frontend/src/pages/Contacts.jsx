@@ -7,9 +7,9 @@ import {
   useDeleteContactMutation,
 } from "../features/api/apiSlice.js";
 
-import Navbar from "../components/Navbar.jsx";
-import AddContact from "../components/AddContact.jsx";
-import ExportContacts from "../components/ExportContacts.jsx";
+import Navbar from "../coponents/Navbar.jsx"
+import AddContact from  "../coponents/AddContact.jsx";
+import ExportContacts from "../coponents/ExportContacts.jsx";
 import Swal from "sweetalert2";
 
 const initialForm = {

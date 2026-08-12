@@ -1,6 +1,6 @@
 import { useGetActivitiesQuery } from "../features/api/apiSlice.js";
 
-import Navbar from "../components/Navbar.jsx";
+import Navbar from  "../coponents/Navbar.jsx";
 import { useState } from "react";
 
 const ActivityLogs = () => {

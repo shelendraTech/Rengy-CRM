@@ -9,7 +9,7 @@ import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import ActivityLogs from "./pages/ActivityLogs.jsx";
 
-import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import ProtectedRoute from "./coponents/ProtectedRoute.jsx";
 import Contacts from "./pages/Contacts.jsx";
 
 const App = () => {
