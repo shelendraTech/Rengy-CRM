@@ -25,9 +25,7 @@ const Login = () => {
 
   const [error, setError] = useState("");
 
-  // =========================
-  // HANDLE INPUT
-  // =========================
+  
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -39,9 +37,7 @@ const Login = () => {
   };
 
 
-  // =========================
-  // HANDLE LOGIN
-  // =========================
+  
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -76,7 +72,7 @@ const Login = () => {
 
       <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
 
-        {/* Heading */}
+        
 
         <h1 className="text-3xl font-bold text-gray-900 text-center">
           Welcome Back
@@ -87,7 +83,7 @@ const Login = () => {
         </p>
 
 
-        {/* Error */}
+        
 
         {error && (
           <div className="mt-5 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">
@@ -96,14 +92,14 @@ const Login = () => {
         )}
 
 
-        {/* Form */}
+        
 
         <form
           onSubmit={handleSubmit}
           className="mt-6 space-y-5"
         >
 
-          {/* Email */}
+          
 
           <div>
             <label
@@ -126,7 +122,7 @@ const Login = () => {
           </div>
 
 
-          {/* Password */}
+          
 
           <div>
             <label
@@ -149,7 +145,7 @@ const Login = () => {
           </div>
 
 
-          {/* Submit */}
+
 
           <button
             type="submit"
@@ -162,7 +158,7 @@ const Login = () => {
         </form>
 
 
-        {/* Signup */}
+        
 
         <p className="mt-6 text-center text-sm text-gray-600">
 

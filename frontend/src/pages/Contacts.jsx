@@ -7,8 +7,8 @@ import {
   useDeleteContactMutation,
 } from "../features/api/apiSlice.js";
 
-import Navbar from "../coponents/Navbar.jsx"
-import AddContact from  "../coponents/AddContact.jsx";
+import Navbar from "../coponents/Navbar.jsx";
+import AddContact from "../coponents/AddContact.jsx";
 import ExportContacts from "../coponents/ExportContacts.jsx";
 import Swal from "sweetalert2";
 
@@ -118,46 +118,41 @@ const Contacts = () => {
     }
   };
 
-const handleDelete = async (id) => {
-  const result = await Swal.fire({
-    title: "Are you sure?",
-    text: "This contact will be permanently deleted.",
-    icon: "warning",
-    showCancelButton: true,
-    confirmButtonText: "Yes, Delete",
-    cancelButtonText: "Cancel",
-    reverseButtons: true,
-  });
-
-  // User clicked Cancel
-  if (!result.isConfirmed) {
-    return;
-  }
-
-  try {
-    await deleteContact(id).unwrap();
-
-    await Swal.fire({
-      title: "Deleted!",
-      text: "Contact has been deleted successfully.",
-      icon: "success",
-      timer: 1500,
-      showConfirmButton: false,
-      timerProgressBar: true,
+  const handleDelete = async (id) => {
+    const result = await Swal.fire({
+      title: "Are you sure?",
+      text: "This contact will be permanently deleted.",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "Yes, Delete",
+      cancelButtonText: "Cancel",
+      reverseButtons: true,
     });
 
-  } catch (error) {
+    if (!result.isConfirmed) {
+      return;
+    }
 
-    await Swal.fire({
-      title: "Error!",
-      text:
-        error?.data?.message ||
-        "Failed to delete contact.",
-      icon: "error",
-      confirmButtonText: "OK",
-    });
-  }
-};
+    try {
+      await deleteContact(id).unwrap();
+
+      await Swal.fire({
+        title: "Deleted!",
+        text: "Contact has been deleted successfully.",
+        icon: "success",
+        timer: 1500,
+        showConfirmButton: false,
+        timerProgressBar: true,
+      });
+    } catch (error) {
+      await Swal.fire({
+        title: "Error!",
+        text: error?.data?.message || "Failed to delete contact.",
+        icon: "error",
+        confirmButtonText: "OK",
+      });
+    }
+  };
 
   const handleSearch = (e) => {
     setSearch(e.target.value);
@@ -189,26 +184,22 @@ const handleDelete = async (id) => {
             </div>
 
             <div className="flex items-center gap-3">
+              <ExportContacts />
 
-  <ExportContacts />
-
-  <button
-    type="button"
-    onClick={() => setShowAddContact(true)}
-    className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
-  >
-    + Add Contact
-  </button>
-
-</div>
-
-            
+              <button
+                type="button"
+                onClick={() => setShowAddContact(true)}
+                className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+              >
+                + Add Contact
+              </button>
+            </div>
           </div>
         </header>
 
         <div className="mb-6 rounded-xl border bg-white p-4 shadow-sm mt-3">
           <div className="flex flex-col gap-4 md:flex-row">
-            {/* SEARCH */}
+            
 
             <div className="flex-1">
               <label className="mb-2 block text-sm font-medium text-gray-700">
@@ -388,7 +379,7 @@ const handleDelete = async (id) => {
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
           <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl">
-            {/* MODAL HEADER */}
+            
 
             <div className="mb-6 flex items-center justify-between">
               <div>
@@ -419,7 +410,7 @@ const handleDelete = async (id) => {
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* NAME */}
+              
 
               <div>
                 <label className="mb-1 block text-sm font-medium text-gray-700">

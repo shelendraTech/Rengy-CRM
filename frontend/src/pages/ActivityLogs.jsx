@@ -50,8 +50,6 @@ const ActivityLogs = () => {
           </div>
         )}
 
-        {/* Activity Table */}
-
         {!isLoading && !error && (
           <div className="overflow-hidden rounded-xl border bg-white shadow-sm">
             <div className="overflow-x-auto">
@@ -101,7 +99,7 @@ const ActivityLogs = () => {
                           </span>
                         </td>
 
-                        {/* Contact */}
+                        
 
                         <td className="whitespace-nowrap px-6 py-4">
                           <span className="font-medium text-gray-900">
@@ -115,7 +113,7 @@ const ActivityLogs = () => {
                           {activity.metadata?.email || "-"}
                         </td>
 
-                        {/* Date */}
+                        
 
                         <td className="whitespace-nowrap px-6 py-4 text-sm text-gray-600">
                           {activity.createdAt

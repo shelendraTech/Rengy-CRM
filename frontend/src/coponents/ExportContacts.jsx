@@ -28,7 +28,7 @@ const ExportContacts = () => {
         return;
       }
 
-      // CSV headers
+
       const headers = ["Name", "Email", "Phone", "Company", "Status", "Notes"];
 
       // CSV rows
@@ -52,20 +52,20 @@ const ExportContacts = () => {
         return `"${stringValue.replace(/"/g, '""')}"`;
       };
 
-      // Create CSV content
+      
       const csvContent = [headers, ...rows]
         .map((row) => row.map(escapeCSV).join(","))
         .join("\n");
 
-      // Create Blob
+      
       const blob = new Blob([csvContent], {
         type: "text/csv;charset=utf-8;",
       });
 
-      // Create download URL
+      
       const url = URL.createObjectURL(blob);
 
-      // Create download link
+      
       const link = document.createElement("a");
 
       link.href = url;
@@ -78,7 +78,7 @@ const ExportContacts = () => {
 
       document.body.removeChild(link);
 
-      // Cleanup
+
       URL.revokeObjectURL(url);
 
       // Success message

@@ -43,11 +43,7 @@ const AddContact = ({ onClose }) => {
   };
 
 
-  // =========================
-  // HANDLE SUBMIT
-  // =========================
-
-  const handleSubmit = async (e) => {
+    const handleSubmit = async (e) => {
 
     e.preventDefault();
 
@@ -80,9 +76,7 @@ const AddContact = ({ onClose }) => {
       <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl bg-white p-6 shadow-xl">
 
 
-        {/* =========================
-            HEADER
-        ========================= */}
+        
 
         <div className="mb-6 flex items-center justify-between">
 
@@ -110,9 +104,7 @@ const AddContact = ({ onClose }) => {
         </div>
 
 
-        {/* =========================
-            ERROR
-        ========================= */}
+      
 
         {error && (
 
@@ -124,10 +116,6 @@ const AddContact = ({ onClose }) => {
 
         )}
 
-
-        {/* =========================
-            FORM
-        ========================= */}
 
         <form
           onSubmit={handleSubmit}
@@ -156,7 +144,7 @@ const AddContact = ({ onClose }) => {
           </div>
 
 
-          {/* EMAIL */}
+          
 
           <div>
 
@@ -177,7 +165,7 @@ const AddContact = ({ onClose }) => {
           </div>
 
 
-          {/* PHONE */}
+          
 
           <div>
 
@@ -198,7 +186,7 @@ const AddContact = ({ onClose }) => {
           </div>
 
 
-          {/* COMPANY */}
+          
 
           <div>
 
@@ -219,7 +207,7 @@ const AddContact = ({ onClose }) => {
           </div>
 
 
-          {/* STATUS */}
+          
 
           <div>
 
@@ -251,7 +239,7 @@ const AddContact = ({ onClose }) => {
           </div>
 
 
-          {/* NOTES */}
+
 
           <div>
 
@@ -271,7 +259,7 @@ const AddContact = ({ onClose }) => {
           </div>
 
 
-          {/* BUTTONS */}
+    
 
           <div className="flex justify-end gap-3 pt-3">
 

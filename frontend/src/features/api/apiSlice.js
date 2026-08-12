@@ -82,14 +82,14 @@ export const apiSlice = createApi({
       providesTags: ["Contacts"],
     }),
 
-    // GET SINGLE CONTACT
+    
     getContact: builder.query({
       query: (id) => `/contacts/${id}`,
 
       providesTags: ["Contacts"],
     }),
 
-    // CREATE CONTACT
+    
     createContact: builder.mutation({
       query: (contactData) => ({
         url: "/contacts",
@@ -100,7 +100,7 @@ export const apiSlice = createApi({
       invalidatesTags: ["Contacts", "Activities"],
     }),
 
-    // UPDATE CONTACT
+    
     updateContact: builder.mutation({
       query: ({ id, ...contactData }) => ({
         url: `/contacts/${id}`,
@@ -111,7 +111,7 @@ export const apiSlice = createApi({
       invalidatesTags: ["Contacts", "Activities"],
     }),
 
-    // DELETE CONTACT
+    
     deleteContact: builder.mutation({
       query: (id) => ({
         url: `/contacts/${id}`,
@@ -121,7 +121,7 @@ export const apiSlice = createApi({
       invalidatesTags: ["Contacts", "Activities"],
     }),
 
-    // ACTIVITY LOG
+    
     getActivities: builder.query({
       query: ({ page = 1, limit = 10 } = {}) => {
         return `/activities?page=${page}&limit=${limit}`;
