@@ -16,7 +16,7 @@ console.log("frontend url", process.env.CLIENT_URL);
 const app = express();
 app.use(
   cors({
-    origin:"http://localhost:5173",
+    origin: ["http://localhost:5173", "https://rengy-crm-4fyo.vercel.app/"],
     credentials: true,
   })
 );
